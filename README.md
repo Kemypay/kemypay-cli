@@ -13,21 +13,9 @@ sessions, cards and mobile money.
 
 Zero runtime dependencies. Node.js 18.3 or newer. MIT licensed.
 
-```text
-$ kemypay listen --forward-to http://localhost:3000/webhooks/kemypay
-Ready! Listening on http://127.0.0.1:4242 (Ctrl+C to stop)
-  forward to  http://localhost:3000/webhooks/kemypay
-  secret      whsec_…3456
-  KemyPay cannot reach 127.0.0.1: expose this port with a tunnel (cloudflared tunnel --url http://127.0.0.1:4242, or ngrok http 4242)
-  and add the tunnel URL in Developers → Webhooks. Then: kemypay trigger payment_session.completed --endpoint <code>
-10:04:12  ✔ verified  crypto.payment.paid  evt_0d9b8a71-3c2e-4f5a-9b1d-7e6f5a4b3c2d  26.000000 USDT  status=paid  test
-         → 200 from your server (22 ms)
-10:07:41  ✔ verified  payment_session.completed  evt_ps_6f1c0c3e8f0a4a579a0e1f4c3b2a9d10_completed  49.00 USD  status=completed  test
-         → 200 from your server (9 ms)
-10:09:03  ✘ invalid signature  crypto.payment.paid  evt_0d9b8a71-3c2e-4f5a-9b1d-7e6f5a4b3c2d  26.000000 USDT  status=paid  test
-         → 400 from your server (2 ms)
-         Signature mismatch: wrong secret, or the body was changed after signing.
-```
+<p align="center"><img src="docs/screenshots/cli-listen-trigger.png" alt="kemypay listen verifies and forwards signed events; kemypay trigger --local sends crypto and payment session test events" width="900"></p>
+<p align="center"><sub>Real output. Terminal 1: <code>kemypay listen</code> checks each signature and forwards the event to your app (here on port 3001).
+Terminal 2: <code>kemypay trigger --local</code> signs sample events (crypto first) and posts them, with no call to KemyPay. The last one uses a wrong secret on purpose: refused, and your app answers 400.</sub></p>
 
 ## Contents
 
@@ -70,6 +58,9 @@ Secret key (sk_test_…):
 ```
 
 In a script, pipe it: `echo "$KEMYPAY_SECRET_KEY" | kemypay login`, or skip the file and set `KEMYPAY_API_KEY`.
+
+<p align="center"><img src="docs/screenshots/cli-install-login.png" alt="Install the CLI, check the version, log in with a test key, save the webhook signing secret" width="760"></p>
+<p align="center"><sub>Install, log in with a test key, save the signing secret of your endpoint. Keys and secrets are always masked.</sub></p>
 
 Live keys (`sk_live_…`) are refused: the CLI is a development tool. If you really need one, add `--live` to
 `login` **and** to every command that uses it; the CLI warns you each time.
@@ -202,6 +193,9 @@ kemypay replay ./kemypay-events/2026-12-22T10-07-41-000Z_evt_ps_6f1c….json --f
 `replay` takes a delivery saved by `listen`, or any event file (`{"id","type","data",…}`). The raw body is sent byte
 for byte with a new timestamp and signature. The event `id` is unchanged: your handler should recognise it and
 **not** deliver the order twice. That is exactly what you want to test.
+
+<p align="center"><img src="docs/screenshots/cli-verify-replay.png" alt="kemypay webhooks verify: valid, then invalid with the wrong secret; kemypay replay sends a saved delivery again" width="900"></p>
+<p align="center"><sub>Real output: a valid signature, the same delivery checked with the wrong secret (exit code 3), then the delivery replayed to your app with the same event id.</sub></p>
 
 ## Endpoints and deliveries
 

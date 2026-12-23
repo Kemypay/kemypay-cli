@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Docs: README with real terminal screenshots (install and login, `listen` + `trigger --local`, `verify` + `replay`), in `docs/screenshots/`.
+
 ## 0.1.0 — unreleased
 
 First version of the KemyPay CLI.
