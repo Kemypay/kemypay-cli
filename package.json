@@ -1,0 +1,32 @@
+{
+  "name": "@kemypay/cli",
+  "version": "0.1.0",
+  "description": "The KemyPay command line: send test webhooks, listen and forward signed events to your local server, verify and replay signatures. Crypto worldwide and mobile money. Zero runtime dependencies.",
+  "keywords": ["kemypay", "cli", "webhooks", "payments", "crypto", "stablecoin", "mobile money", "developer tools"],
+  "homepage": "https://docs.kemypay.com",
+  "bugs": "https://github.com/Kemypay/kemypay-cli/issues",
+  "repository": { "type": "git", "url": "git+https://github.com/Kemypay/kemypay-cli.git" },
+  "license": "MIT",
+  "author": "Kemite Group, LLC <hi@kemypay.com>",
+  "type": "module",
+  "bin": { "kemypay": "dist/cli.js" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "README.md", "LICENSE", "CHANGELOG.md"],
+  "engines": { "node": ">=18.3" },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && chmod +x dist/cli.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}
