@@ -1,11 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 — 2026-12-23
 
 - Docs: README with real terminal screenshots (install and login, `listen` + `trigger --local`, `verify` + `replay`), in `docs/screenshots/`.
 
-## 0.1.0 — unreleased
-
+## 0.1.0 — 2026-12-23
 First version of the KemyPay CLI.
 
 - `kemypay login`, `logout`, `config`: test secret key saved in a file readable by you only (0600), never printed in full; live keys refused unless `--live`.

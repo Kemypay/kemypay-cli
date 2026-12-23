@@ -1,6 +1,6 @@
 {
   "name": "@kemypay/cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The KemyPay command line: send test webhooks, listen and forward signed events to your local server, verify and replay signatures. Crypto worldwide and mobile money. Zero runtime dependencies.",
   "keywords": [
     "kemypay",
